@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: trading-bot
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn bot:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120"
+    envVars:
+      - key: TG_TOKEN
+        sync: false
+      - key: TG_CHAT_ID
+        sync: false
+      - key: VIRTUAL_MODE
+        value: "true"
+      - key: DAILY_LOSS_LIMIT
+        value: "5.0"
